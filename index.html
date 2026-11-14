@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,14 +14,13 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-  
     gtag('config', 'G-QFNDQT631M');
   </script>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const code = params.get('v');
-  
+
     if (code) {
       gtag('event', 'contact_visit', {
         contact_code: code
@@ -194,6 +194,8 @@
       color: #444b53;
     }
 
+    .section-text-followup { margin-top: 14px; }
+
     .paper {
       display: grid;
       grid-template-columns: 70px 1fr;
@@ -310,24 +312,6 @@
         gap: 5px;
       }
 
-      .review-feedback {
-        margin-top: 0.8rem;
-        padding-left: 0.9rem;
-        border-left: 2px solid #bbb;
-      }
-      
-      .review-feedback blockquote {
-        margin: 0;
-        font-style: italic;
-        font-size: 0.95rem;
-      }
-      
-      .review-source {
-        margin-top: 0.35rem;
-        font-size: 0.82rem;
-        color: #777;
-      }
-
       section { padding: 39px 0; }
     }
   </style>
@@ -357,13 +341,14 @@
 
         <p class="bio">
           I am a graduate researcher in the VLDB Lab at Seoul National University,
-          advised by Prof. Sang–won Lee. I work on database systems, with a focus on
-          transaction processing and concurrency control for scalable OLTP systems.
+          advised by Prof. Sang–won Lee. My research interests lie in database systems,
+          particularly transaction processing and concurrency control.
         </p>
 
         <p class="bio">
-          My current research explores how to reduce synchronization bottlenecks under
-          write–write contention while preserving strong transactional guarantees.
+          I am interested in how design choices within data systems affect their
+          performance, scalability, and correctness, and in developing practical
+          techniques grounded in real implementations.
         </p>
 
         <p class="interests">
@@ -392,10 +377,14 @@
     <section id="research">
       <h2>Research</h2>
       <p class="section-text">
-        I am broadly interested in building high-performance transaction processing systems
-        that scale on modern hardware. My recent work studies write–write conflicts in OLTP
-        systems and investigates how database mechanisms originally designed for recovery can
-        be repurposed to improve concurrency.
+        My research focuses on building efficient, scalable, and reliable database systems.
+        I am interested in how database architectures and transaction processing mechanisms
+        interact with workloads and hardware, and how system-level design decisions affect
+        performance and correctness.
+      </p>
+      <p class="section-text section-text-followup">
+        My approach combines workload analysis, system design, implementation,
+        and experimental evaluation.
       </p>
     </section>
 
@@ -405,30 +394,24 @@
       <div class="paper">
         <div class="year">2026</div>
         <div>
-          <div class="paper-title">RCC: Speculative Write Versioning with Redo Logs</div>
-      
+          <div class="paper-title">
+            Optimistic Deadlock Handling with Redo Log-Based Speculative Versioning under High Contention
+          </div>
           <div class="authors">
-            <strong>Hyejin Yoo*</strong>, Sungjae Moon*, Jonghyeok Park, and Sang–won Lee
+            <strong>Hyejin Yoo*</strong>, Seongjae Moon*, Jonghyeok Park,
+            Viktor Leis, and Sang-Won Lee
           </div>
-      
-          <div class="venue">arXiv:2607.19697 · *Equal contribution</div>
-      
+          <div class="venue">
+            Manuscript under review at IEEE ICDE 2027 (submitted Nov. 2026) · *Equal contribution
+          </div>
           <div class="paper-note">
-            Repurposes redo logs as speculative write versions so update-conflicting transactions
-            can be pipelined rather than waiting for preceding transactions to commit.
+            Introduces redo log-based speculative versioning for high-contention OLTP, combining
+            lightweight rollback, asynchronous deadlock detection, and column-level dependency tracking.
           </div>
-      
-          <div class="review-feedback">
-            <blockquote>
-              “Intriguing topic that seems disregarded but certainly deserves exploration.”
-            </blockquote>
-            <div class="review-source">
-              — Anonymous reviewer, SIGMOD 2027 submission
-            </div>
-          </div>
-      
           <div class="paper-links">
-            <a href="https://arxiv.org/abs/2607.19697" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+            <a href="https://arxiv.org/abs/2607.19697" target="_blank" rel="noopener noreferrer">
+              Earlier version (arXiv) ↗
+            </a>
           </div>
         </div>
       </div>
@@ -464,9 +447,9 @@
           <h3>Graduate Researcher · VLDB Lab</h3>
           <div class="meta">Seoul National University · Advisor: Prof. Sang–won Lee</div>
           <p class="detail">
-            Researching concurrency control and transaction processing in OLTP systems.
-            Designed RCC and implemented it in MySQL 8.4 by extending locking modules and
-            transaction management.
+            Researching transaction processing, concurrency control, and database scalability.
+            Designed RCC and implemented it in MySQL 8.4 by extending locking and
+            transaction management components.
           </p>
         </div>
       </div>
