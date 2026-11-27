@@ -21,13 +21,4 @@ Upload your CV to the repository root with this exact filename:
 
 The CV buttons are hidden until the PDF exists, and will automatically appear after you upload it.
 
-## Repository structure
-
-```text
-hyejinU.github.io/
-├── index.html
-├── profile.jpg          # add later
-└── CV_HyejinYoo.pdf     # add later
-```
-
 After committing changes, GitHub Pages normally updates within a few minutes.
